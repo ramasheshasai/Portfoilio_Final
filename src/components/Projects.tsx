@@ -1,6 +1,6 @@
 import ScrambleText from './ScrambleText';
 import React, { useState } from 'react';
-import { Github, Database, Globe, Code, ExternalLink } from 'lucide-react';
+import { Github, Database, Globe, Code, ExternalLink, Eye, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   BookBazarThumb, ReadmeForgeThumb, NewsThumb, TaskFlowThumb,
@@ -224,11 +224,25 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
               >
-                <TiltCard className="glass-dark rounded-2xl p-5 hover:border-white/20 transition-colors duration-300 flex flex-col h-full">
+                <TiltCard className="group glass-dark glow-card rounded-2xl p-5 hover:border-white/20 transition-colors duration-300 flex flex-col h-full relative">
+                  {/* Featured ribbon for first project in category */}
+                  {i === 0 && (
+                    <div className="absolute top-3 right-3 z-10 featured-ribbon flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold text-white uppercase tracking-wide">
+                      <Sparkles className="w-3 h-3" /> Featured
+                    </div>
+                  )}
                   {/* Thumbnail */}
                   {(project as any).thumbnail && (
-                    <div className="aspect-video -mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden">
-                      {(project as any).thumbnail}
+                    <div className="relative aspect-video -mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden">
+                      <div className="thumb-zoom w-full h-full">
+                        {(project as any).thumbnail}
+                      </div>
+                      {/* Hover overlay */}
+                      <div className="thumb-overlay absolute inset-0 flex items-end justify-center pb-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-md">
+                          <Eye className="w-3.5 h-3.5" /> Quick Look
+                        </span>
+                      </div>
                     </div>
                   )}
                   {/* Header */}

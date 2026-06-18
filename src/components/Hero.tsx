@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, ExternalLink, Mail, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, Mail, ChevronDown, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SiDocker, SiTypescript, SiKubernetes, SiCplusplus } from 'react-icons/si';
 import profilePhoto from './IMG-20250911-WA0025.jpg';
@@ -11,7 +11,7 @@ const ROLES = [
   'Research Enthusiast',
 ];
 
-const Hero = () => {
+const Hero = ({ onNavigate }: { onNavigate: (id: string) => void }) => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed]   = useState('');
   const [deleting, setDeleting]     = useState(false);
@@ -136,9 +136,9 @@ const Hero = () => {
 
             <motion.h1
               {...fadeUp(0.1)}
-              className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight"
+              className="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
             >
-              Satuluri Rama<br />Shesha Sai
+              <span className="gradient-text-animated">Satuluri Rama<br />Shesha Sai</span>
             </motion.h1>
 
             {/* Typewriter */}
@@ -157,17 +157,24 @@ const Hero = () => {
 
             {/* CTA buttons */}
             <motion.div {...fadeUp(0.4)} className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8">
-              <a
-                href="#projects"
-                className="btn-shimmer px-7 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 hover:scale-[1.03] active:scale-[0.98] transition-all text-center text-sm sm:text-base shadow-lg shadow-blue-500/25"
+              <button
+                onClick={() => onNavigate('projects')}
+                className="btn-shimmer btn-magnetic px-7 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold active:scale-[0.98] text-center text-sm sm:text-base shadow-lg shadow-blue-500/25"
               >
                 View Projects
-              </a>
-<a
-                href="#contact"
-                className="px-7 py-3 border border-white/20 text-white rounded-lg font-semibold hover:bg-white/5 hover:border-white/30 hover:scale-[1.03] active:scale-[0.98] transition-all text-center text-sm sm:text-base"
+              </button>
+              <button
+                onClick={() => onNavigate('contact')}
+                className="btn-magnetic px-7 py-3 border border-white/20 text-white rounded-lg font-semibold hover:bg-white/5 hover:border-white/30 active:scale-[0.98] text-center text-sm sm:text-base"
               >
                 Contact Me
+              </button>
+              <a
+                href="/Resume_Rama_Shesha_Sai.pdf"
+                download
+                className="btn-magnetic inline-flex items-center justify-center gap-2 px-7 py-3 border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 rounded-lg font-semibold hover:bg-emerald-500/20 active:scale-[0.98] text-center text-sm sm:text-base"
+              >
+                <Download className="w-4 h-4" /> Resume
               </a>
             </motion.div>
 
@@ -195,14 +202,14 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll hint */}
+      {/* Explore hint */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-gray-600"
       >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
+        <span className="text-xs tracking-widest uppercase">Explore below</span>
         <ChevronDown className="w-4 h-4 animate-bounce" />
       </motion.div>
     </section>

@@ -1,6 +1,6 @@
 import ScrambleText from './ScrambleText';
 import React, { useRef } from 'react';
-import { Code, Globe, Wrench, Brain, Users, Award, Trophy } from 'lucide-react';
+import { Code, Globe, Wrench, Brain, Users, Award, Trophy, Rocket, Github } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import CodeRain from './CodeRain';
 
@@ -83,6 +83,56 @@ const skillCategories = [
     skills: ['Product Management', 'Agile / Scrum', 'User Research', 'PRD Writing', 'Team Leadership'],
   },
 ];
+
+const learningItems = [
+  { label: 'Next.js 15 / App Router', pct: 78, color: 'from-gray-300 to-white', note: 'SSR & full-stack React' },
+  { label: 'AWS / Cloud Computing',   pct: 60, color: 'from-orange-500 to-amber-400', note: 'EC2, S3, Lambda' },
+  { label: 'Generative AI & LLMs',    pct: 68, color: 'from-violet-500 to-purple-400', note: 'Prompt eng & RAG pipelines' },
+  { label: 'GraphQL',                  pct: 52, color: 'from-pink-500 to-rose-400', note: 'Schema design & resolvers' },
+  { label: 'Redis / Performance',      pct: 48, color: 'from-red-500 to-orange-400', note: 'Caching & pub-sub' },
+];
+
+const LearningBar = ({ label, pct, color, note }: { label: string; pct: number; color: string; note: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  return (
+    <div ref={ref} className="group">
+      <div className="flex justify-between items-center mb-1.5">
+        <div>
+          <span className="text-gray-300 text-sm font-medium group-hover:text-white transition-colors">{label}</span>
+          <span className="ml-2 text-gray-600 text-xs hidden sm:inline">{note}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wide">
+            Learning
+          </span>
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ delay: 0.6 }}
+            className="text-gray-500 text-xs tabular-nums"
+          >
+            {pct}%
+          </motion.span>
+        </div>
+      </div>
+      <div className="h-2 rounded-full bg-white/5 border border-dashed border-white/10 overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          animate={inView ? { width: `${pct}%` } : {}}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          className={`h-full rounded-full bg-gradient-to-r ${color} relative overflow-hidden`}
+        >
+          <motion.div
+            animate={{ x: ['-100%', '200%'] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'linear', repeatDelay: 1 }}
+            className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-12deg]"
+          />
+        </motion.div>
+      </div>
+    </div>
+  );
+};
 
 const certifications = [
   {
@@ -203,6 +253,34 @@ const Skills = () => (
         ))}
       </div>
 
+      {/* Currently Learning */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="glass-dark rounded-2xl p-6 sm:p-8 mb-10 border border-dashed border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent"
+      >
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+            <Rocket className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-white font-semibold text-base sm:text-lg">Currently Learning</h3>
+            <p className="text-gray-600 text-xs mt-0.5">Active learning paths — updated regularly</p>
+          </div>
+          <span className="ml-auto flex items-center gap-1.5 text-emerald-400 text-xs font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            In Progress
+          </span>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-x-10 gap-y-5">
+          {learningItems.map((item) => (
+            <LearningBar key={item.label} {...item} />
+          ))}
+        </div>
+      </motion.div>
+
       {/* Certifications */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -267,6 +345,53 @@ const Skills = () => (
         >
           View LeetCode Profile
         </a>
+      </motion.div>
+
+      {/* GitHub Stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mt-10"
+      >
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300">
+            <Github className="w-5 h-5" />
+          </div>
+          <h3 className="text-xl sm:text-2xl font-bold text-white">GitHub Activity</h3>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4 mb-4">
+          <div className="glass-dark rounded-xl overflow-hidden">
+            <img
+              src="https://github-readme-stats.vercel.app/api?username=ramasheshasai&show_icons=true&hide_border=true&bg_color=0d0d0d&title_color=60a5fa&icon_color=a78bfa&text_color=94a3b8&count_private=true"
+              alt="GitHub Stats"
+              className="w-full h-auto"
+              loading="lazy"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+            />
+          </div>
+          <div className="glass-dark rounded-xl overflow-hidden">
+            <img
+              src="https://github-readme-stats.vercel.app/api/top-langs/?username=ramasheshasai&layout=compact&hide_border=true&bg_color=0d0d0d&title_color=60a5fa&text_color=94a3b8&langs_count=8"
+              alt="Top Languages"
+              className="w-full h-auto"
+              loading="lazy"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+            />
+          </div>
+        </div>
+
+        <div className="glass-dark rounded-xl overflow-hidden">
+          <img
+            src="https://github-readme-activity-graph.vercel.app/graph?username=ramasheshasai&theme=tokyo-night&hide_border=true&bg_color=0d0d0d&color=60a5fa&line=a78bfa&point=60a5fa&area=true&area_color=3b82f620"
+            alt="GitHub Contribution Graph"
+            className="w-full h-auto"
+            loading="lazy"
+            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+          />
+        </div>
       </motion.div>
 
     </div>
