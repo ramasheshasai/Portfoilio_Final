@@ -1,4 +1,3 @@
-import ScrambleText from './ScrambleText';
 import React from 'react';
 import { Calendar, MapPin, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -97,7 +96,7 @@ const Experience = () => (
         transition={{ duration: 0.6 }}
         className="text-center mb-12 lg:mb-16"
       >
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3"><ScrambleText text="Experience" /></h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">Experience</h2>
         <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full" />
         <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
           Internships where I applied technical and product skills to deliver real impact.

@@ -1,8 +1,6 @@
-import ScrambleText from './ScrambleText';
 import React, { useRef } from 'react';
 import { Code, Globe, Wrench, Brain, Users, Award, Trophy, Rocket, Github } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
-import CodeRain from './CodeRain';
 
 const proficiencies = [
   { label: 'C / C++',           pct: 88, color: 'from-blue-500 to-blue-400' },
@@ -184,7 +182,6 @@ const chipItem = {
 
 const Skills = () => (
   <section id="skills" className="py-16 sm:py-20 lg:py-24 bg-transparent relative overflow-hidden">
-    <CodeRain />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <motion.div
@@ -194,7 +191,7 @@ const Skills = () => (
         transition={{ duration: 0.6 }}
         className="text-center mb-12 lg:mb-16"
       >
-        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3"><ScrambleText text="Skills & Expertise" /></h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">Skills & Expertise</h2>
         <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full" />
         <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
           A comprehensive overview of my technical skills, tools, and certifications.

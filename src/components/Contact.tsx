@@ -1,4 +1,3 @@
-import ScrambleText from './ScrambleText';
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Mail, Phone, MapPin, Github, Linkedin, ExternalLink, Send, Loader2 } from 'lucide-react';
@@ -48,7 +47,7 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3"><ScrambleText text="Get In Touch" /></h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">Get In Touch</h2>
           <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full" />
           <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
             Open to new opportunities, collaborations, or just a chat about tech and innovation.
