@@ -18,6 +18,8 @@ const educationData = [
     ],
   },
   {
+
+    
     degree: 'Intermediate — MPC (Mathematics, Physics, Chemistry)',
     institution: 'Sri Chaitanya College of Education',
     location: 'Andhra Pradesh',

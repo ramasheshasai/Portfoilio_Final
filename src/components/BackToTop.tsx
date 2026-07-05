@@ -12,6 +12,8 @@ const sections = [
   { id: 'contact',    label: 'Contact' },
 ];
 
+
+
 const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('');
