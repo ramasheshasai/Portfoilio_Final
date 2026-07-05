@@ -67,6 +67,10 @@ const AnimatedDeveloper = () => (
             <feGaussianBlur stdDeviation="2" result="coloredBlur" />
             <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
+
+
+
+
         </defs>
 
         {/* ── Desk surface ── */}
@@ -75,7 +79,7 @@ const AnimatedDeveloper = () => (
 
         {/* ── Laptop base/keyboard ── */}
         <rect x="60" y="220" width="260" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1" />
-        {/* Keyboard keys hint */}
+        {/* Keyboard keys hint */}s
         {[0,1,2,3,4,5,6].map(i => (
           <rect key={i} x={72 + i * 34} y={224} width={28} height={10} rx={2} fill="#0f172a" opacity={0.6} />
         ))}
