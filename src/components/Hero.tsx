@@ -127,7 +127,7 @@ const Hero = ({ onNavigate }: { onNavigate: (id: string) => void }) => {
                 className="w-2 h-2 rounded-full bg-emerald-400 avail-ring flex-shrink-0"
                 style={{ boxShadow: '0 0 0 0 rgba(52,211,153,0.5)' }}
               />
-              Open to Work · Available for Opportunities
+              Software Engineer @ FourKites · Full-time
             </motion.div>
 
             <motion.p {...fadeUp(0.05)} className="text-blue-400 font-medium mb-2 text-sm tracking-[0.2em] uppercase">

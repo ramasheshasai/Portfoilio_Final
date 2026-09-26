@@ -4,23 +4,26 @@ import { motion } from 'framer-motion';
 
 const experiences = [
   {
-    title: 'Software Engineering Intern',
+    title: 'Software Engineer',
     company: 'FourKites',
     logo: '/logo-fourkites.png',
     logoBg: 'bg-white',
     current: true,
     location: 'Chennai, Tamil Nadu, India',
     duration: 'March 2026 – Present',
-    type: 'On-site · Internship',
-    description: 'Working on observability, infrastructure, and product features for one of the world\'s leading supply chain visibility platforms.',
+    type: 'On-site · Full-time (Converted from Intern · July 2026)',
+    description: "Full-time Software Engineer at one of the world's leading supply chain visibility platforms — building autonomous pipelines, AI-powered bots, and internal tools used by the CEO and CTO.",
     achievements: [
+      'Building the Dynamic Yard Autonomous Pipeline — an end-to-end autonomous system for intelligent yard management and real-time logistics automation',
+      'Driving Arc platform internal modifications scoped by the CEO and CTO to improve core workflows and executive-level tooling',
+      'Enhancing Cassie (AI assistant) and the FourKites Support Bot with improved AI reasoning, LLM integration, and better contextual response building',
       'Built 4 features for the FourKites chatbot and core platform, improving user workflows',
       'Instrumented services with OpenTelemetry (OTEL) for distributed tracing and metrics',
       'Containerized and deployed services using Docker and Kubernetes',
       'Set up monitoring and observability dashboards using SigNoz',
       'Automated CI/CD pipelines with Jenkins for faster and reliable deployments',
     ],
-    skills: ['OpenTelemetry', 'Docker', 'Kubernetes', 'SigNoz', 'Jenkins'],
+    skills: ['OpenTelemetry', 'Docker', 'Kubernetes', 'SigNoz', 'Jenkins', 'LLM Integration', 'Autonomous Systems'],
     accent: 'from-green-500/20 to-green-600/5 border-green-500/20',
     dot: 'bg-green-400',
   },
@@ -99,7 +102,7 @@ const Experience = () => (
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">Experience</h2>
         <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto rounded-full" />
         <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-          Internships where I applied technical and product skills to deliver real impact.
+          Full-time role and internships where I applied technical and product skills to deliver real impact.
         </p>
       </motion.div>
 

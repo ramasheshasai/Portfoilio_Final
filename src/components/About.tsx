@@ -40,7 +40,7 @@ const highlights = [
   {
     icon: <Users className="w-7 h-7 text-purple-400" />,
     title: 'Product Management',
-    description: 'Former PM Intern at Flam, led AR-powered user experiences and PRD workflows',
+    description: 'Former PM Intern at Flam; now full-time SWE at FourKites building autonomous pipelines and AI bots',
     color: 'from-purple-500/10 to-purple-600/5 border-purple-500/20',
   },
   {
@@ -133,8 +133,8 @@ const About = () => (
           </h3>
           <div className="space-y-4 text-gray-400 text-sm sm:text-base leading-relaxed">
             <p>
-              I'm <strong className="text-white">Satuluri Rama Shesha Sai</strong>, a final-year
-              Computer Science Engineering student at{' '}
+              I'm <strong className="text-white">Satuluri Rama Shesha Sai</strong>, a Computer Science
+              Engineering graduate from{' '}
               <strong className="text-white">SRM University-AP</strong> with a CGPA of{' '}
               <strong className="text-blue-400">9.16</strong>. I blend technical depth with product
               thinking and cross-functional collaboration.
@@ -145,8 +145,9 @@ const About = () => (
               reflecting both versatility and curiosity.
             </p>
             <p>
-              I thrive in fast-paced environments and love turning ideas into impact. Actively
-              seeking opportunities to <strong className="text-white">build, learn, and innovate</strong>.
+              Currently a <strong className="text-white">Software Engineer at FourKites</strong>, building
+              autonomous pipelines and AI-powered products. I thrive in fast-paced environments and love
+              turning ideas into impact.
             </p>
           </div>
         </motion.div>
@@ -195,7 +196,7 @@ const About = () => (
         <CountUpStat target={9.16}  decimals={2} suffix=""   label="CGPA"               color="text-blue-400"   />
         <CountUpStat target={1434}  decimals={0} suffix=""   label="LeetCode Rating"    color="text-purple-400" />
         <CountUpStat target={1000}  decimals={0} suffix="+"  label="LinkedIn Connects"  color="text-teal-400"   />
-        <CountUpStat target={4}     decimals={0} suffix=""   label="Internships"        color="text-orange-400" />
+        <CountUpStat target={4}     decimals={0} suffix="+"  label="Roles & Internships" color="text-orange-400" />
       </motion.div>
 
       {/* Tech Stack Marquee */}
